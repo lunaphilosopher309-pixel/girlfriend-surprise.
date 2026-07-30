@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Beloved Babuu ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+overflow:hidden;
+background:#000;
+color:#fff;
+height:100vh;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at top,#3d003d 0%,#150015 35%,#000 80%);
+z-index:-3;
+}
+
+/* Stars */
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle linear infinite;
+}
+
+@keyframes twinkle{
+0%,100%{
+opacity:.2;
+transform:scale(.5);
+}
+50%{
+opacity:1;
+transform:scale(1.8);
+}
+}
+
+/* Floating Hearts */
+
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:22px;
+color:#ff4f9d;
+animation:floatUp linear infinite;
+opacity:.75;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0) translateX(0) scale(.6);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) translateX(40px) scale(1.4);
+opacity:0;
+}
+}
+
+/* Sparkles */
+
+.sparkle{
+position:absolute;
+color:#ffd6f2;
+font-size:14px;
+animation:spark 2.5s infinite;
+}
+
+@keyframes spark{
+0%,100%{
+opacity:0;
+transform:scale(.4);
+}
+50%{
+opacity:1;
+transform:scale(1.5);
+}
+}
+
+/* Screens */
+
+.screen{
+position:absolute;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:25px;
+transition:1.2s;
+}
+
+.card{
+max-width:750px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(8px);
+padding:40px 30px;
+border-radius:24px;
+border:1px solid rgba(255,105,180,.25);
+box-shadow:0 0 40px rgba(255,0,120,.18);
+}
+
+h1{
+font-size:2.3rem;
+color:#ff8fc5;
+margin-bottom:15px;
+}
+
+.subtitle{
+font-size:1.15rem;
+color:#ffd4e8;
+margin-bottom:35px;
+}
+
+button{
+padding:16px 34px;
+font-size:1.1rem;
+background:#ff2d7a;
+color:white;
+border:none;
+border-radius:40px;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 0 18px rgba(255,20,147,.5);
+}
+
+button:hover{
+transform:scale(1.05);
+background:#ff4b91;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+}
+
+#message{
+white-space:pre-wrap;
+line-height:1.9;
+font-size:1.15rem;
+min-height:340px;
+color:#ffe9f5;
+}
+
+.cursor{
+display:inline-block;
+width:2px;
+background:#fff;
+animation:blink .8s infinite;
+}
+
+@keyframes blink{
+50%{
+opacity:0;
+}
+}
+
+/* Big Heart */
+
+.bigHeart{
+font-size:95px;
+margin-top:25px;
+animation:beat 1s infinite;
+filter:drop-shadow(0 0 20px #ff4f9d);
+}
+
+@keyframes beat{
+0%,100%{
+transform:scale(1);
+}
+25%{
+transform:scale(1.15);
+}
+40%{
+transform:scale(.95);
+}
+60%{
+transform:scale(1.22);
+}
+}
+
+.finalText{
+font-size:2rem;
+font-weight:bold;
+margin-top:20px;
+color:#ff8ac8;
+text-shadow:0 0 18px hotpink;
+display:none;
+animation:fadeIn 2s forwards;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+#main{
+opacity:0;
+pointer-events:none;
+}
+
+@media(max-width:700px){
+
+h1{
+font-size:1.7rem;
+}
+
+.subtitle{
+font-size:1rem;
+}
+
+.card{
+padding:25px 20px;
+}
+
+#message{
+font-size:1rem;
+min-height:360px;
+}
+
+.bigHeart{
+font-size:72px;
+}
+
+.finalText{
+font-size:1.45rem;
+}
+
+button{
+font-size:1rem;
+padding:15px 28px;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="welcome" class="screen">
+
+<div class="card">
+
+<h1>🌹 For My Beloved Babuu ❤️</h1>
+
+<div class="subtitle">
+A little surprise made with lots of love...
+</div>
+
+<button onclick="begin()">
+✨ Begin the Surprise ✨
+</button>
+
+</div>
+
+</div>
+
+<div id="main" class="screen">
+
+<div class="card">
+
+<div id="message"></div>
+
+<div class="bigHeart" id="heart" style="display:none;">
+❤️
+</div>
+
+<div class="finalText" id="love">
+I LOVE YOU, BABUU ❤️
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* Stars */
+
+for(let i=0;i<170;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.top=Math.random()*100+"vh";
+
+s.style.animationDuration=(1+Math.random()*3)+"s";
+
+document.body.appendChild(s);
+
+}
+
+/* Floating Hearts */
+
+function makeHeart(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(15+Math.random()*25)+"px";
+
+h.style.animationDuration=(5+Math.random()*6)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),11000);
+
+}
+
+setInterval(makeHeart,500);
+
+/* Sparkles */
+
+function sparkle(){
+
+let s=document.createElement("div");
+
+s.className="sparkle";
+
+s.innerHTML="✨";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(s);
+
+setTimeout(()=>s.remove(),2500);
+
+}
+
+setInterval(sparkle,350);
+
+/* Begin */
+
+function begin(){
+
+document.getElementById("welcome").classList.add("hidden");
+
+let main=document.getElementById("main");
+
+main.style.opacity=1;
+
+main.style.pointerEvents="auto";
+
+typeWriter();
+
+}
+
+/* Typewriter */
+
+const text=`Happy Girlfriend's Day, My Babyy ❤️
+
+Every day with you adds something special to my life. Your smile makes difficult days feel lighter, and your care reminds me how lucky I am to have you.
+
+Thank you for being yourself and for being by my side. I hope today reminds you how deeply you're appreciated.
+
+I don't know what the future holds, but I hope we keep making beautiful memories together.
+
+Happy Girlfriend's Day, Babuu! 😚😚😚
+
+Forever yours,
+Rahul ❤️`;
+
+let i=0;
+
+function typeWriter(){
+
+let msg=document.getElementById("message");
+
+let cursor='<span class="cursor"></span>';
+
+if(i<text.length){
+
+msg.innerHTML=text.substring(0,i)+cursor;
+
+i++;
+
+setTimeout(typeWriter,38);
+
+}else{
+
+msg.innerHTML=text;
+
+setTimeout(()=>{
+
+document.getElementById("heart").style.display="block";
+
+document.getElementById("love").style.display="block";
+
+},700);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
